@@ -1,0 +1,79 @@
+﻿<Page x:Class="ReadWriteApp.Pages.ListsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ReadWriteApp.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Мои списки" Background="White">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,15">
+            <StackPanel Margin="0,0,15,0">
+                <TextBlock Text="Текущий список:" Margin="0,0,0,5" FontSize="12" Foreground="Gray"/>
+                <ComboBox x:Name="StatusComboBox" Width="140" Height="30" VerticalContentAlignment="Center" SelectionChanged="FilterChanged"/>
+            </StackPanel>
+            <StackPanel Margin="0,0,15,0">
+                <TextBlock Text="Поиск (название / автор):" Margin="0,0,0,5" FontSize="12" Foreground="Gray"/>
+                <TextBox x:Name="SearchTextBox" Width="200" Height="30" VerticalContentAlignment="Center" Padding="5" TextChanged="FilterChanged"/>
+            </StackPanel>
+            <StackPanel Margin="0,0,15,0">
+                <TextBlock Text="Жанр книги:" Margin="0,0,0,5" FontSize="12" Foreground="Gray"/>
+                <ComboBox x:Name="GenreComboBox" Width="140" Height="30" VerticalContentAlignment="Center" SelectionChanged="FilterChanged"/>
+            </StackPanel>
+            <StackPanel Margin="0,0,0,5">
+                <TextBlock Text="Сортировка:" Margin="0,0,0,5" FontSize="12" Foreground="Gray"/>
+                <ComboBox x:Name="SortComboBox" Width="160" Height="30" VerticalContentAlignment="Center" SelectionChanged="FilterChanged">
+                    <ComboBoxItem Content="Без сортировки"/>
+                    <ComboBoxItem Content="По имени (А-Я)"/>
+                    <ComboBoxItem Content="По имени (Я-А)"/>
+                    <ComboBoxItem Content="По оценке (высшая)"/>
+                    <ComboBoxItem Content="По оценке (низшая)"/>
+                </ComboBox>
+            </StackPanel>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1">
+            <ItemsControl x:Name="BooksItemsControl">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Width="200" Height="440" Margin="10" Background="#F8F8F8" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="5">
+                            <Grid Margin="10">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0" Height="250" Margin="0,0,0,8" CornerRadius="3" ClipToBounds="True" Background="#D3D3D3">
+                                    <Image Source="{Binding Books.ImageURL}" Stretch="UniformToFill" />
+                                </Border>
+
+                                <StackPanel Grid.Row="1">
+                                    <TextBlock Text="{Binding Books.BookName}" FontWeight="Bold" FontSize="14" TextWrapping="Wrap" MaxHeight="40" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding Books.Users.Nickname, StringFormat='Автор: {0}'}" FontSize="12" Foreground="Gray" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="2" Margin="0,5,0,0">
+                                    <Button Content="Открыть книгу" Height="25" Tag="{Binding Books.ID}" Click="OpenBook_Click" Background="#007ACC" Foreground="White" BorderThickness="0"/>
+                                    <TextBlock Text="Переместить в список:" Margin="0,5,0,2" FontSize="10" Foreground="Gray"/>
+                                    <ComboBox x:Name="MoveComboBox" Height="25" SelectionChanged="MoveBook_SelectionChanged" Loaded="MoveComboBox_Loaded"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Page>

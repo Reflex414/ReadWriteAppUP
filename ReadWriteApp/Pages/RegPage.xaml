@@ -1,0 +1,31 @@
+﻿<Page x:Class="ReadWriteApp.Pages.RegPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ReadWriteApp.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Регистрация" Background="#F0F0F0">
+    <Grid>
+        <StackPanel Width="250" VerticalAlignment="Center">
+            <TextBlock Text="Новый аккаунт" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+            <TextBlock Text="Логин:"/>
+            <TextBox x:Name="LoginTextBox" Height="30" Margin="0,5,0,10" Padding="5"/>
+
+            <TextBlock Text="Никнейм (псевдоним):"/>
+            <TextBox x:Name="NicknameTextBox" Height="30" Margin="0,5,0,10" Padding="5"/>
+
+            <TextBlock Text="Email:"/>
+            <TextBox x:Name="EmailTextBox" Height="30" Margin="0,5,0,10" Padding="5"/>
+
+            <TextBlock Text="Пароль:"/>
+            <PasswordBox x:Name="PasswordBox" Height="30" Margin="0,5,0,20" Padding="5"/>
+
+            <Button Content="Зарегистрироваться" Height="35" Background="#28A745" Foreground="White" Click="RegButton_Click"/>
+
+            <TextBlock Text="Назад ко входу" Foreground="Blue" Cursor="Hand" HorizontalAlignment="Center" Margin="0,15,0,0" MouseDown="BackToLogin_MouseDown"/>
+        </StackPanel>
+    </Grid>
+</Page>

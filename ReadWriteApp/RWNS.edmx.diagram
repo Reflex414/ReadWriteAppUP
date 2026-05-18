@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="fad5744774064ae7979b454205eee86a" Name="Diagram1">
+        <EntityTypeShape EntityType="RWNSModel.Books" Width="1.5" PointX="5.25" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="RWNSModel.BooksGenres" Width="1.5" PointX="7.5" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="RWNSModel.BookStatuses" Width="1.5" PointX="8.25" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="RWNSModel.Complaints" Width="1.5" PointX="7.5" PointY="12.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="RWNSModel.Genres" Width="1.5" PointX="5.25" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="RWNSModel.ReadingLists" Width="1.5" PointX="10.5" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="RWNSModel.Reviews" Width="1.5" PointX="7.5" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="RWNSModel.RoleApplications" Width="1.5" PointX="5.25" PointY="12.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="RWNSModel.Roles" Width="1.5" PointX="0.75" PointY="10.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RWNSModel.TargetTypes" Width="1.5" PointX="8.25" PointY="2.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="RWNSModel.UnfreezeApplications" Width="1.5" PointX="10.5" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="RWNSModel.Users" Width="1.5" PointX="3" PointY="9.125" IsExpanded="true" />
+        <AssociationConnector Association="RWNSModel.FK__Books__UserId__46E78A0C" ManuallyRouted="false" />
+        <AssociationConnector Association="RWNSModel.FK__BooksGenr__BookI__4AB81AF0" ManuallyRouted="false" />
+        <AssociationConnector Association="RWNSModel.FK__Complaint__BookI__5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="RWNSModel.FK__ReadingLi__BookI__5629CD9C" ManuallyRouted="false" />
+        <AssociationConnector Association="RWNSModel.FK__Reviews__BookId__5070F446" ManuallyRouted="false" />
+        <AssociationConnector Association="RWNSModel.FK__UnfreezeA__Targe__68487DD7" ManuallyRouted="false" />
+        <AssociationConnector Association="RWNSModel.FK__BooksGenr__Genre__4BAC3F29" ManuallyRouted="false" />
+        <AssociationConnector Association="RWNSModel.FK__ReadingLi__BookS__571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="RWNSModel.FK__Complaint__Revie__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="RWNSModel.FK__Complaint__UserI__5AEE82B9" ManuallyRouted="false" />
+        <AssociationConnector Association="RWNSModel.FK__ReadingLi__UserI__5535A963" ManuallyRouted="false" />
+        <AssociationConnector Association="RWNSModel.FK__Reviews__UserId__4F7CD00D" ManuallyRouted="false" />
+        <AssociationConnector Association="RWNSModel.FK__RoleAppli__UserI__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="RWNSModel.FK__Users__RoleId__412EB0B6" ManuallyRouted="false" />
+        <AssociationConnector Association="RWNSModel.FK__UnfreezeA__Targe__6754599E" ManuallyRouted="false" />
+        <AssociationConnector Association="RWNSModel.FK__UnfreezeA__UserI__66603565" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
